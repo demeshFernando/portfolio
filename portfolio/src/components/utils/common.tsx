@@ -34,7 +34,7 @@ function bindToModel<T extends Record<string, unknown>, S extends keyof T>(props
     };
 }
 
-async function executeCollectionFetcher<T extends Record<string, unknown>>(fetchFn: () => Promise<T[]>): Promise<T[]> {
+async function fetchModel<T extends Record<string, unknown>>(fetchFn: () => Promise<T>): Promise<T> {
     try {
         //let's try executing the function
         const results = await fetchFn();
@@ -161,7 +161,7 @@ function nullOrEmptyViewHolder(state: {
 
 export const common = {
     bindToModel,
-    executeCollectionFetcher,
+    fetchModel,
     isNumber,
     nullOrEmptyViewHolder,
     // date exports

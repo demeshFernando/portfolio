@@ -1,0 +1,137 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.current-view {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.current-null-view {
+    width: 300px;
+}
+
+.pic {
+    height: 100%;
+    padding-right: 50px;
+}
+
+.img {
+    height: 100%;
+}
+
+.card-desc {
+    border-left: 2px solid #e6e5e3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.details {
+    height: 85%;
+    padding-left: 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.show-more {
+    height: 15%;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 10px 10px;
+}
+
+.browse-icon:hover {
+    cursor: pointer;
+}
+
+.bullet-dot-layout {
+    padding-top: 20px;
+}
+
+.bullet-dot-list {
+    padding-left: 50px;
+}
+
+.bullet-linear-ul {
+    list-style: none;
+    display: flex;
+    color: green;
+}
+
+.bullet-linear-li {
+    padding-right: 10px;
+}
+
+.tile-card {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.tile-card:hover {
+    animation: border 0.5s forwards;
+    border-radius: 20px;
+}
+
+.tiles-list {
+    margin-top: 30px;
+    background-color: #f7f5f0;
+    max-width: 1000px;
+    min-height: 100px;
+    color: #8c8c89;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+}
+
+.tile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.selected {
+    border: 1px solid black;
+    border-radius: 20px;
+}
+
+.border {
+    height: 30px;
+    width: 1px;
+    background-color: black;
+    margin: 0 10px;
+}
+
+@keyframes border {
+    0% {
+        border-color: rgba(0, 0, 0, 0);
+        border-width: 0;
+        border-style: solid;
+    }
+
+    50% {
+        border-color: rgba(0, 0, 0, 0.5);
+        border-width: 1px;
+        border-style: solid;
+    }
+
+    100% {
+        border-color: rgba(0, 0, 0, 1);
+        border-width: 1px;
+        border-style: solid;
+    }
+}

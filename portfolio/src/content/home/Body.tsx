@@ -4,7 +4,7 @@ import { useBaseStorage } from '../../components/utils/mainContext';
 import usePortfolioCollection from '../../components/Hooks/usePortfolioCollection';
 import { useCallback, useEffect } from 'react';
 
-import UndergraduateLevel from '../undergraduate/Undergraduate';
+import AcademicLevel from '../undergraduate/Undergraduate';
 import WorkExperience from '../workExperiance/workExperiance';
 import MainHeader from '../../components/mainHeader/MainHeader';
 
@@ -29,7 +29,7 @@ async function fetchOutlets(outletId: number, sourceId: number): Promise<Outlets
 // #endregion
 
 // #region Cmpnts
-function Outlet(){
+function Outlet() {
     const storage = useBaseStorage();
     const silentModel = usePortfolioSilentModel({
         model: {
@@ -45,12 +45,12 @@ function Outlet(){
             afterFetchTrig: () => {
                 // since new collection is being fetched we can make storage false
                 const storageLoadedState = storage?.Pop('MajorSourceIdsLoaded');
-                if(storageLoadedState) {
+                if (storageLoadedState) {
                     storageLoadedState.isFocusedContentLoaded = true;
                     storageLoadedState.isBottomContentLoaded = true;
                     storage?.Push('MajorSourceIdsLoaded', storageLoadedState);
 
-                    if(!storage?.Pop('DisableSourceLoader') && storageLoadedState.isNavsLoaded) {
+                    if (!storage?.Pop('DisableSourceLoader') && storageLoadedState.isNavsLoaded) {
                         storage?.Push('DisableSourceLoader', true);
                     }
                 }
@@ -69,20 +69,20 @@ function Outlet(){
             SelectedNavID: storage?.Pop('NavID'),
         });
         outletCollection.helpers.fetchCollection();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [storage, storage?.Model.NavID, storage?.Model.SourceID]);
 
     let contentView = common.nullOrEmptyViewHolder(outletCollection.helpers.nullOrEmptyViewHolderAttributes);
 
-    if(outletCollection.collection && outletCollection.collection.length) {
+    if (outletCollection.collection && outletCollection.collection.length) {
         contentView = outletCollection.collection.map((navItem) => {
-            switch(navItem.ContentUtlViewID) {
+            switch (navItem.ContentUtlViewID) {
                 case OutletMapper.School:
                     return <div key={navItem.ContentUtlViewID}></div>;
                 case OutletMapper.Undergraduate:
-                    return <UndergraduateLevel key={navItem.ContentUtlViewID} />;
+                    return <AcademicLevel key={navItem.ContentUtlViewID} />;
                 case OutletMapper.Work:
-                    return <WorkExperience key={navItem.ContentUtlViewID}  SourceID={silentModel.binders.getValue('SourceID')} ViewType='brief' />;
+                    return <WorkExperience key={navItem.ContentUtlViewID} SourceID={silentModel.binders.getValue('SourceID')} ViewType='brief' />;
                 case OutletMapper.Highlights:
                     return <RecentHighlights key={navItem.ContentUtlViewID} />;
                 default:
@@ -117,22 +117,22 @@ export default function Body() {
     const changeActiveNavElementID = (elementID: number) => bodyModel.helpers.binders.setToModel('ActiveNavID', elementID);
     const fetchNavItems = useCallback(() => {
         // we have to check whether the sourceID was changed
-        if(storage?.HasContextItemChanged('SourceID')) {
+        if (storage?.HasContextItemChanged('SourceID')) {
             bodySilentModel.binders.setToModel('SourceID', storage?.Pop('SourceID'));
             bodyModel.helpers.binders.setToModel('RefreshKey', bodyModel.model.RefreshKey++);
             navCollection.helpers.fetchCollection();
             storage?.neurtrilizeContext('SourceID');
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [bodySilentModel.binders, navCollection.helpers, storage]);
 
     useEffect(() => {
-        if(!navCollection.collection) fetchNavItems();
+        if (!navCollection.collection) fetchNavItems();
     }, [fetchNavItems, navCollection.collection, navCollection.helpers]);
     useEffect(() => {
-        if(navCollection.collection && navCollection.collection.length && (bodyModel.helpers.hasModelChanged('ActiveNavID') || bodyModel.model.ActiveNavID === 0)) {
+        if (navCollection.collection && navCollection.collection.length && (bodyModel.helpers.hasModelChanged('ActiveNavID') || bodyModel.model.ActiveNavID === 0)) {
             // the active nav ID should be changed only when it is 0
-            if(bodyModel.model.ActiveNavID === 0) {
+            if (bodyModel.model.ActiveNavID === 0) {
                 bodyModel.helpers.binders.setToModel('ActiveNavID', navCollection.collection[0].NavID);
             }
 
