@@ -52,14 +52,47 @@ const SelectedAcademic: InitialCardFetchType = {
     ],
 };
 
+const SelectedAcademic2: InitialCardFetchType = {
+    ID: 2,
+    Header: 'Java Institute',
+    Img: graduationPhoto,
+    SubHeaderID: 1,
+    SubHeader: 'BSC(Hons) In Software Engineering',
+    StartDate: new Date('2021-05-01'),
+    EndDate: new Date('2025-12-05'),
+    SubOptions: [
+        {
+            ID: 1,
+            Name: 'Test Dummy',
+            Options: [
+                {
+                    ID: 1,
+                    OptionHeader: 'Test Option Header'
+                },
+                {
+                    ID: 2,
+                    OptionHeader: 'Test Option header 2'
+                }
+            ],
+        }
+    ],
+};
+
 // #region collections
 
 async function fetchAcademics(): Promise<InitialTileFetchType[]> {
     return Academics;
 }
 
-async function fetchSelectedAcademic(): Promise<InitialCardFetchType> {
-    return SelectedAcademic;
+async function fetchSelectedAcademic(Id: number): Promise<InitialCardFetchType> {
+    switch(Id) {
+        case 1:
+            return SelectedAcademic;
+        case 2:
+            return SelectedAcademic2;
+        default:
+            throw new Error('Academic not found');
+    }
 }
 
 // #endregion
@@ -81,9 +114,9 @@ export default function AcademicLevel() {
         },
     });
 
-    const fetchSelectedAcademy = async () => {
+    const fetchSelectedAcademy = async (Id: number) => {
         const briefCardTile = academicSilentModel.binders.getValue('BriefCardTile');
-        const academy = await common.fetchModel(fetchSelectedAcademic);
+        const academy = await common.fetchModel(() => fetchSelectedAcademic(Id));
         return briefCardTile.prepareCardOption(academy, {
             SubOptionsStyleOrder: ['dots']
         });
