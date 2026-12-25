@@ -104,8 +104,8 @@ type BriefCardTileLayoutProp = {
     SelectedID: number;
     CardCategory?: string;
     Tiles: TileLayoutProp[];
-    LoadCard: () => Promise<CardProp>;
-    OnChangeSelectedID: () => Promise<CardProp>;
+    LoadCard: (Id: number) => Promise<CardProp>;
+    OnChangeSelectedID: (Id: number) => Promise<CardProp>;
 };
 // #endregion
 
@@ -439,7 +439,7 @@ function BriefCardTileLayout(props: BriefCardTileLayoutProp) {
         },
         helperAttributes: {
             name: props.CardCategory ?? 'Card',
-            fetchFn: props.LoadCard,
+            fetchFn: () => props.LoadCard(briefCardSilentModel.binders.getValue('SelectedTileID')),
             afterFetchTrig: () => {
                 const timeout = briefCardSilentModel.binders.getValue('CardTimeOut');
                 if(timeout > 0){

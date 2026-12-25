@@ -3,7 +3,6 @@ import usePortfolioCollection from '../../components/Hooks/usePortfolioCollectio
 import { HomeAPI } from '../../controllers/HomeController';
 import { useParams } from 'react-router-dom';
 
-import Footer from './Footer';
 import Header from './Header';
 import Body from './Body';
 import { useBaseStorage } from '../../components/utils/mainContext';
@@ -42,7 +41,6 @@ export default function Home() {
         contentView = [<>
             <Header OutletData={outletCollection.collection} />
             <Body />
-            <Footer />
         </>];
     }
 
