@@ -269,7 +269,7 @@ class BriefCardTile {
             }
 
             //if the difference is in months
-            if (differenceInterval.years && differenceInterval.years <= 1) {
+            if (differenceInterval.months && differenceInterval.months > 1) {
                 return `${format(latestSubOption.StartDate, 'MMM')}, ${getYear(latestSubOption.StartDate)} - Present`;
             }
 

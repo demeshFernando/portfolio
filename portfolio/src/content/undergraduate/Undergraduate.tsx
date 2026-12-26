@@ -126,20 +126,15 @@ export default function AcademicLevel() {
         academicsList.helpers.doAnInitialFetch();
     }, [academicsList.helpers]);
 
-    // if we got the academic list
-    if(academicsList.collection && academicsList.collection.length > 0) {
-        academicSilentModel.binders.setToModel('BriefCardTile', new BriefCardTile({
-            TileOptions: academicsList.collection,
-        }));
-
-        const briefCardTile = academicSilentModel.binders.getValue('BriefCardTile');
-        academicSilentModel.binders.setToModel('SelectedAcademicID', briefCardTile.initialTileId);
-    }
-
     // if we have the academy then load the component
     let Academy = <></>;
     if (academicsList.collection && academicsList.collection.length > 0) {
+        academicSilentModel.binders.setToModel('BriefCardTile', new BriefCardTile({
+            TileOptions: academicsList.collection,
+        }));
         const briefCardTile = academicSilentModel.binders.getValue('BriefCardTile');
+        academicSilentModel.binders.setToModel('SelectedAcademicID', briefCardTile.initialTileId);
+
         Academy = <BriefCardTileLayout
             Tiles={briefCardTile.prepareTileOptions(academicsList.collection)}
             SelectedID={academicSilentModel.binders.getValue('SelectedAcademicID')}
