@@ -1,20 +1,16 @@
-import { useEffect, type JSX, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import usePortfolioCollection from '../../components/Hooks/usePortfolioCollection';
 import workExperianceStyles from './workExperence.module.css';
-import briefExperienceStyles from './briefExperience.module.css';
-import { usePortfolioModel, usePortfolioModelWithSilent, usePortfolioSilentModel } from '../../components/Hooks/usePortfolioModel';
-import { differenceInDays, format, getYear, intervalToDuration, isAfter, isBefore } from 'date-fns';
+import { usePortfolioModelWithSilent, usePortfolioSilentModel } from '../../components/Hooks/usePortfolioModel';
+import { differenceInDays, format, isBefore } from 'date-fns';
 
 import HeaderText from '../../components/HeaderText/HeaderText';
 import H3Rotate from '../../components/RotationAnimation/Rotate';
 import { configs } from '../../components/utils/application.config';
 import { graduationPhoto } from '../highlights/dummyImg';
-import Button from '../../components/Button/PortfolioButton';
-import Icon from '../../components/portfolioIcon/Icon';
 import { common } from '../../components/utils/common';
-import TypeText from '../../components/TypeEffect/TypeText';
-import { FadeIn } from '../../components/Animations/FadeIn';
 import { CommonLoader } from '../../components/utils/CommonCmpnts';
+import { BriefCardTile, BriefCardTileLayout, type InitialCardFetchType, type InitialTileFetchType } from '../../components/BriefCardTile/BriefCardTile';
 
 //#region types
 type WorkExperiancePropsType = {
@@ -59,41 +55,6 @@ type PositionFormulatedExperience = {
     PositionID: number;
 }
 type FormulatedExperienceType = CompanyFormulatedExperience | PositionFormulatedExperience;
-
-/*
-================================================================
-Brief experience related types
-================================================================
-*/
-
-type BriefExperienceOrganizationType = {
-    OrganizationID: number;
-    OrganizationName: string;
-    DateJoined: Date;
-    DateResigned?: Date;
-};
-
-type DetailedExperiencePropType = {
-    SelectedOrgID: number;
-};
-
-type DetailedBriefExperienceCardType = {
-    OrganizationID: number;
-    OrganizationName: string;
-    DateJoined: Date;
-    DateResigned?: Date;
-    PastPositions?: {
-        PositionID: number;
-        Position: string;
-        StartDate: Date;
-        EndDate?: Date;
-    }[];
-    Technologies?: {
-        TechnologyID: number;
-        Technology: string;
-    }[];
-};
-//#endregion
 
 //#region collections
 const workExperience: WorkExperienceType[] = [
@@ -153,98 +114,124 @@ const projects: ProjectsType[] = [
     }
 ];
 
-const ProjectBriefDetails: DetailedBriefExperienceCardType[] = [
+const ProjectBriefDetails: InitialCardFetchType[] = [
     {
-        OrganizationID: 1,
-        OrganizationName: 'Vitalhub Innovation lab',
-        DateJoined: new Date('2026-05-17'),
-        PastPositions: [
+        ID: 1,
+        Header: 'Vitalhub Innovation lab',
+        Img: graduationPhoto,
+        SubHeaderID: 1,
+        SubHeader: 'Associate Software Engineer',
+        StartDate: new Date('2026-01-01'),
+        SubOptions: [
             {
-                PositionID: 1,
-                Position: 'Trainee Software Engineer',
-                StartDate: new Date('2024-05-11')
+                ID: 1,
+                Name: 'Past Positions',
+                Options: [
+                    {
+                        ID: 1,
+                        OptionHeader: 'Trainee Software Engineer',
+                        StartDate: new Date('2024-05-11')
+                    },
+                    {
+                        ID: 2,
+                        OptionHeader: 'Intern Software Engineer',
+                        StartDate: new Date('2025-01-01')
+                    }
+                ]
             },
             {
-                PositionID: 2,
-                Position: 'Intern Software Engineer',
-                StartDate: new Date('2025-01-01')
-            }
-        ],
-        Technologies: [
-            {
-                TechnologyID: 1,
-                Technology: 'Web Development',
-            },
-            {
-                TechnologyID: 2,
-                Technology: 'C#',
-            },
-            {
-                TechnologyID: 3,
-                Technology: '.Net 8',
-            },
-            {
-                TechnologyID: 4,
-                Technology: 'ASP.Net',
-            },
-            {
-                TechnologyID: 5,
-                Technology: 'MSSQL',
+                ID: 2,
+                Name: 'Technologies',
+                Options: [
+                    {
+                        ID: 1,
+                        OptionHeader: 'Web Development'
+                    },
+                    {
+                        ID: 2,
+                        OptionHeader: 'C#'
+                    },
+                    {
+                        ID: 3,
+                        OptionHeader: '.Net 8'
+                    },
+                    {
+                        ID: 4,
+                        OptionHeader: 'ASP.Net'
+                    },
+                    {
+                        ID: 5,
+                        OptionHeader: 'MSSQL'
+                    }
+                ]
             }
         ],
     },
     {
-        OrganizationID: 1,
-        OrganizationName: 'Breascia Grameen',
-        DateJoined: new Date('2026-05-17'),
-        PastPositions: [
+        ID: 2,
+        Header: 'Breascia Grameen',
+        Img: graduationPhoto,
+        SubHeaderID: 2,
+        SubHeader: 'Ticket Collector',
+        StartDate: new Date('2026-05-17'),
+        SubOptions: [
             {
-                PositionID: 1,
-                Position: 'Trainee Software Engineer',
-                StartDate: new Date('2024-05-11')
+                ID: 1,
+                Name: 'Past Positions',
+                Options: [
+                    {
+                        ID: 1,
+                        OptionHeader: 'Trainee Software Engineer',
+                        StartDate: new Date('2024-05-11')
+                    },
+                    {
+                        ID: 2,
+                        OptionHeader: 'Intern Software Engineer',
+                        StartDate: new Date('2025-01-01')
+                    }
+                ]
             },
             {
-                PositionID: 2,
-                Position: 'Intern Software Engineer',
-                StartDate: new Date('2025-01-01')
-            }
-        ],
-        Technologies: [
-            {
-                TechnologyID: 1,
-                Technology: 'Web Development',
-            },
-            {
-                TechnologyID: 2,
-                Technology: 'C#',
-            },
-            {
-                TechnologyID: 3,
-                Technology: '.Net 8',
-            },
-            {
-                TechnologyID: 4,
-                Technology: 'ASP.Net',
-            },
-            {
-                TechnologyID: 5,
-                Technology: 'MSSQL',
+                ID: 2,
+                Name: 'Technologies',
+                Options: [
+                    {
+                        ID: 1,
+                        OptionHeader: 'Web Development'
+                    },
+                    {
+                        ID: 2,
+                        OptionHeader: 'C#'
+                    },
+                    {
+                        ID: 3,
+                        OptionHeader: '.Net 8'
+                    },
+                    {
+                        ID: 4,
+                        OptionHeader: 'ASP.Net'
+                    },
+                    {
+                        ID: 5,
+                        OptionHeader: 'MSSQL'
+                    }
+                ]
             }
         ],
     }
 ];
 
-const organization: BriefExperienceOrganizationType[] = [
+const organization: InitialTileFetchType[] = [
     {
-        OrganizationID: 1,
-        OrganizationName: 'Brescia Grameen',
-        DateJoined: new Date('2025-03-04'),
-        DateResigned: new Date('2026-03-23'),
+        ID: 1,
+        Name: 'Brescia Grameen',
+        StartDate: new Date('2025-03-04'),
+        EndDate: new Date('2026-03-23'),
     },
     {
-        OrganizationID: 2,
-        OrganizationName: 'Vitahub Innovation lab',
-        DateJoined: new Date('2026-05-21'),
+        ID: 2,
+        Name: 'Vitahub Innovation lab',
+        StartDate: new Date('2026-05-21'),
     }
 ];
 
@@ -258,11 +245,11 @@ async function fetchProjects(experienceID: number): Promise<ProjectsType[]> {
     } else return projects;
 }
 
-async function fetchBriefExperienceOrganizations(): Promise<BriefExperienceOrganizationType[]> {
+async function fetchBriefExperienceOrganizations(): Promise<InitialTileFetchType[]> {
     return organization;
 }
 
-async function fetchDetailedBriefProjectView(organizationId: number): Promise<DetailedBriefExperienceCardType> {
+async function fetchDetailedBriefProjectView(organizationId: number): Promise<InitialCardFetchType> {
     if (organizationId === 1)
         return ProjectBriefDetails[0];
 
@@ -440,121 +427,6 @@ class Experience {
         }
     }
 }
-
-class BriefExperience {
-    private selectedPrevOrgId: number = 0;
-
-    set selectedOrgId(orgId: number) {
-        this.selectedPrevOrgId = orgId;
-    }
-    get selectedOrgId() {
-        return this.selectedPrevOrgId;
-    }
-
-    prepareExperiences(experiences: BriefExperienceOrganizationType[]): {
-        OrganizationID: number;
-        OrganizationName: string;
-        FormattedYear: string;
-    }[] {
-        const preparedExperiences = experiences.map(experience => {
-            const startYearPart = getYear(experience.DateJoined);
-            let endYear = null;
-            if (experience.DateResigned) endYear = getYear(experience.DateResigned);
-
-            if (endYear) {
-                return {
-                    OrganizationID: experience.OrganizationID,
-                    OrganizationName: experience.OrganizationName,
-                    FormattedYear: `${startYearPart} - ${endYear}`,
-                };
-            } else {
-                return {
-                    OrganizationID: experience.OrganizationID,
-                    OrganizationName: experience.OrganizationName,
-                    FormattedYear: `${startYearPart}`,
-                };
-            }
-        });
-        return preparedExperiences;
-    }
-
-    getCurrentPosition(positions: DetailedBriefExperienceCardType['PastPositions']): string {
-        if (positions) {
-            return positions[this.getLatestPositionIndex(positions)].Position;
-        }
-        return '';
-    }
-
-    getCurrentPositionDatePeriod(positions: DetailedBriefExperienceCardType['PastPositions']): string {
-        if (positions) {
-            const latestPositionIndex = this.getLatestPositionIndex(positions);
-            const positionObject = positions[latestPositionIndex];
-
-            // if the object has an end date
-            if (positionObject.EndDate && isAfter(positionObject.StartDate, positionObject.EndDate)) {
-                // let's get the difference interval
-                const differenceInterval = intervalToDuration({
-                    start: positionObject.StartDate,
-                    end: positionObject.EndDate
-                });
-
-                //if the difference is in years
-                if (differenceInterval.years && differenceInterval.years > 1) {
-                    return `${getYear(positionObject.StartDate)} - ${getYear(positionObject.EndDate)}`;
-                }
-
-                //if the difference is in months
-                if (differenceInterval.years && differenceInterval.years <= 1) {
-                    return `${format(positionObject.StartDate, 'MMM')}, ${getYear(positionObject.StartDate)} - ${format(positionObject.EndDate, 'MMM')}`;
-                }
-
-                // but only days left
-                if (differenceInterval.days && differenceInterval.days < 31) {
-                    return 'Only few days last long';
-                }
-            }
-
-            // if the object has no end date
-            // this means the still available in that position
-            else {
-                //let's get the difference interval
-                const differenceInterval = intervalToDuration({
-                    start: positionObject.StartDate,
-                    end: new Date(),
-                });
-
-                // if there is a years difference
-                if (differenceInterval.years && differenceInterval.years > 1) {
-                    return `${getYear(positionObject.StartDate)} - Present`;
-                }
-
-                //if the difference is in months
-                if (differenceInterval.years && differenceInterval.years <= 1) {
-                    return `${format(positionObject.StartDate, 'MMM')}, ${getYear(positionObject.StartDate)} - Present`;
-                }
-
-                // but only days left
-                if (differenceInterval.days && differenceInterval.days < 31) {
-                    return 'Just Joined';
-                }
-            }
-        }
-        return new Date() + '';
-    }
-
-    private getLatestPositionIndex(positions: DetailedBriefExperienceCardType['PastPositions']): number {
-        if (positions) {
-            let latestPositionIndex = 0;
-            positions.map((position, index) => {
-                if (positions[latestPositionIndex].StartDate < position.StartDate) latestPositionIndex = index;
-            });
-
-            return latestPositionIndex;
-        }
-        return 0;
-    }
-}
-//#endregion
 
 //#region outer functions
 async function prepareInitialExperianceView(experiences: Experience) {
@@ -775,128 +647,6 @@ function TechnologyView(props: {
     </>;
 }
 
-/*
-=============================================================================
-Brief experience views
-=============================================================================
-*/
-
-function Positions(props: {
-    positions: DetailedBriefExperienceCardType['PastPositions'];
-}) {
-    if (!props.positions) return <></>;
-
-    const positions = props.positions.map(position => {
-        const dateDifference = common.pronounceDate(position.StartDate, position.EndDate);
-        if (dateDifference) {
-            return <li key={position.PositionID}>{`${position.Position} (${dateDifference})`}</li>;
-        }
-        return <li key={position.PositionID}>{`${position.Position}`}</li>;
-    });
-    return <div className={briefExperienceStyles['positions-layout']}>
-        <h4>Past Positions</h4>
-        <div className={briefExperienceStyles['positions-list']}>
-            <ul>{positions}</ul>
-        </div>
-    </div>;
-}
-
-function Technologies(props: {
-    technologies: DetailedBriefExperienceCardType['Technologies']
-}) {
-    if (!props.technologies) return <></>;
-
-    const technology = props.technologies.map(technology => {
-        return <li key={technology.TechnologyID} className={briefExperienceStyles['technology-li']}>{technology.Technology}</li>;
-    });
-    return <div className={briefExperienceStyles['technologies-layout']}>
-        <h4>Technologies</h4>
-        <div className={briefExperienceStyles['technologies-list']}>
-            <ul className={briefExperienceStyles['technology-ul']}>
-                {technology}
-            </ul>
-        </div>
-    </div>;
-}
-
-function SelectedBriefExperienceView(props: DetailedExperiencePropType) {
-    const detailedExperienceSilentModel = usePortfolioSilentModel({
-        model: {
-            SelectedOrgID: 0,
-            BriefExperience: new BriefExperience(),
-        }
-    });
-    const detailedExperienceModel = usePortfolioModel({
-        model: {
-            OrganizationID: 0,
-            OrganizationName: '',
-            DateJoined: new Date(),
-        },
-        helperAttributes: {
-            fetchFn: () => fetchDetailedBriefProjectView(detailedExperienceSilentModel.binders.getValue('SelectedOrgID')),
-        }
-    });
-
-    useEffect(() => {
-        detailedExperienceSilentModel.binders.setToModel('SelectedOrgID', props.SelectedOrgID);
-        detailedExperienceModel.helpers.doAnInitialFetch();
-    }, [detailedExperienceSilentModel.binders, detailedExperienceModel.helpers, props.SelectedOrgID]);
-
-    if (!detailedExperienceModel.model.OrganizationID) {
-        return common.nullOrEmptyViewHolder(detailedExperienceModel.helpers.nullOrEmptyViewHolderAttributes);
-    }
-
-    return <div className={briefExperienceStyles['current-view']}>
-        <div className={briefExperienceStyles['organization-pic']}>
-            <img className={briefExperienceStyles.img} src={graduationPhoto} alt="" />
-        </div>
-        <div className={briefExperienceStyles['organization-desc']}>
-            <div className={briefExperienceStyles.details}>
-                <TypeText Text={detailedExperienceModel.model.OrganizationName} Font='h1' />
-                <h3>
-                    <FadeIn
-                        Text={detailedExperienceSilentModel.binders.getValue('BriefExperience').getCurrentPosition(detailedExperienceModel.model.PastPositions)}
-                    />
-                </h3>
-                <h3>
-                    <FadeIn
-                        Text={detailedExperienceSilentModel.binders.getValue('BriefExperience').getCurrentPositionDatePeriod(detailedExperienceModel.model.PastPositions)}
-                    />
-                </h3>
-                <Positions positions={detailedExperienceModel.model.PastPositions} />
-                <Technologies technologies={detailedExperienceModel.model.Technologies} />
-            </div>
-            <div className={briefExperienceStyles['show-more']}>
-                <div className={briefExperienceStyles['browse-icon']}><Icon icon='Browse' /></div>
-                <Button Type='link' OnButtonClick={() => alert('clicked')} />
-            </div>
-        </div>
-    </div>;
-}
-
-function ExperienceTileView(props: {
-    SelectedOrgID: number;
-    TileView: {
-        OrganizationID: number;
-        OrganizationName: string;
-        FormattedYear: string;
-    };
-    OnTileClick: (orgId: number) => void;
-}) {
-    const onTileClick = (selectedOrganizationId: number) => props.OnTileClick(selectedOrganizationId);
-    if (props.SelectedOrgID === props.TileView.OrganizationID) {
-        return <div onClick={() => onTileClick(props.TileView.OrganizationID)} className={`${briefExperienceStyles['experience-card']} ${briefExperienceStyles.selected}`}>
-            <h3>{props.TileView.OrganizationName}</h3>
-            <p>{props.TileView.FormattedYear}</p>
-        </div>;
-    } else {
-        return <div onClick={() => onTileClick(props.TileView.OrganizationID)} className={briefExperienceStyles['experience-card']}>
-            <h3>{props.TileView.OrganizationName}</h3>
-            <p>{props.TileView.FormattedYear}</p>
-        </div>;
-    }
-}
-
 function DetailedExperienceView() {
     const { model: experienceViewModel, silentModel } = usePortfolioModelWithSilent({
         model: {
@@ -942,17 +692,8 @@ function DetailedExperienceView() {
 function BriefExperienceView() {
     const experiencesSilentModel = usePortfolioSilentModel({
         model: {
-            BriefExperiences: new BriefExperience(),
-            SelectedExperienceTimeOut: -1,
-        },
-    });
-    const experienceModel = usePortfolioModel({
-        model: {
-            SelectedTileID: 0,
-            SelectedTileKey: 1,
-            SelectedTileDetail: <div className={`${briefExperienceStyles['current-view']} ${briefExperienceStyles['current-null-view']}`}>
-                <CommonLoader color='dark' size='small' />
-            </div>,
+            SelectedExperienceID: 0,
+            BriefCardTile: new BriefCardTile(null),
         },
     });
     const experiencesCollection = usePortfolioCollection({
@@ -960,34 +701,15 @@ function BriefExperienceView() {
         helperAttributes: {
             name: 'Experiences',
             fetchFn: fetchBriefExperienceOrganizations,
-            afterFetchTrig: (collection) => {
-                experienceModel.helpers.binders.setToModel('SelectedTileID', collection[0].OrganizationID);
-            },
         }
     });
 
-    const onSelectedTileOrgIDChanged = (orgId: number) => {
-        if (experienceModel.model.SelectedTileID != orgId) {
-            let prevKey = experienceModel.model.SelectedTileKey;
-            experienceModel.helpers.binders.setsToModel({
-                SelectedTileKey: ++prevKey,
-                SelectedTileID: orgId,
-            });
-        }
-    };
-
-    const loadSelectedOrg = () => {
-        // only if the prevOrg is changed we have to load them
-        if (experiencesSilentModel.binders.getValue('BriefExperiences').selectedOrgId != experienceModel.model.SelectedTileID) {
-            experiencesSilentModel.binders.getValue('BriefExperiences').selectedOrgId = experienceModel.model.SelectedTileID;
-            const selectedOrgId = experiencesSilentModel.binders.getValue('BriefExperiences').selectedOrgId;
-
-            experienceModel.helpers.binders.setToModel('SelectedTileDetail', <SelectedBriefExperienceView key={experienceModel.model.SelectedTileKey} SelectedOrgID={selectedOrgId} />);
-        }
-        //clearing the timeout
-        if (experiencesSilentModel.binders.getValue('SelectedExperienceTimeOut') > -1) {
-            clearTimeout(experiencesSilentModel.binders.getValue('SelectedExperienceTimeOut'));
-        }
+    const fetchSelectedOrganization = async (orgId: number) => {
+        const briefCardTile = experiencesSilentModel.binders.getValue('BriefCardTile');
+        const organization = await common.fetchModel(() => fetchDetailedBriefProjectView(orgId));
+        return briefCardTile.prepareCardOption(organization, {
+            SubOptionsStyleOrder: ['dots', 'linear']
+        });
     };
 
     // we have to fetch the experiences first
@@ -995,47 +717,24 @@ function BriefExperienceView() {
         experiencesCollection.helpers.doAnInitialFetch();
     }, [experiencesCollection.helpers]);
 
-    if (experiencesCollection.collection && experiencesCollection.collection.length > 0) {
-        const briefExperience = experiencesSilentModel.binders.getValue('BriefExperiences').prepareExperiences(experiencesCollection.collection);
+    // if we have the organizations list then let's load the component
+    let OrganizationCard = <></>;
+    if(experiencesCollection.collection && experiencesCollection.collection.length > 0) {
+        experiencesSilentModel.binders.setToModel('BriefCardTile', new BriefCardTile({
+            TileOptions: experiencesCollection.collection,
+        }));
+        const briefCardTile = experiencesSilentModel.binders.getValue('BriefCardTile');
+        experiencesSilentModel.binders.setToModel('SelectedExperienceID', briefCardTile.initialTileId);
 
-        let tempTileView: JSX.Element[] = [];
-        const view: JSX.Element[] = [];
-        briefExperience.map((experience, index) => {
-            tempTileView.push(
-                <ExperienceTileView SelectedOrgID={experienceModel.model.SelectedTileID} TileView={experience} OnTileClick={onSelectedTileOrgIDChanged} />
-            );
-
-            if (briefExperience.length > index + 1) {
-                tempTileView.push(
-                    <div className={briefExperienceStyles.border}></div>
-                );
-            }
-
-            // this condition make sure that the row class will only generate when there are three batches of experiences
-            if (((index + 1) % 3 === 0) || (briefExperience.length === (index + 1))) {
-                const finalRow = <div key={index} className={briefExperienceStyles['experience-row']}>
-                    {tempTileView}
-                </div>;
-
-                tempTileView = [];
-
-                // right after the above changes we have to load
-                // the organization
-                const timeOut = setTimeout(loadSelectedOrg, 500);
-                experiencesSilentModel.binders.setToModel('SelectedExperienceTimeOut', timeOut);
-                view.push(finalRow);
-            }
-        });
-
-        return <div className={briefExperienceStyles.layout}>
-            {experienceModel.model.SelectedTileDetail}
-            <div className={briefExperienceStyles['experiences-list']}>
-                {view}
-            </div>
-        </div>;
+        OrganizationCard = <BriefCardTileLayout
+            Tiles={briefCardTile.prepareTileOptions(experiencesCollection.collection)}
+            SelectedID={experiencesSilentModel.binders.getValue('SelectedExperienceID')}
+            LoadCard={fetchSelectedOrganization}
+            OnChangeSelectedID={fetchSelectedOrganization}
+        />;
     }
 
-    return common.nullOrEmptyViewHolder(experiencesCollection.helpers.nullOrEmptyViewHolderAttributes);
+    return OrganizationCard;
 }
 // #endregion
 
