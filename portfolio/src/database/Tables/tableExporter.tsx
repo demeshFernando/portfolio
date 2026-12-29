@@ -209,4 +209,18 @@ export const Tables = {
             Columns: table.CarauselColumns,
         };
     },
+    utlTechnology: async() => {
+        const table = await import('./TableDtos/Technologies');
+        return {
+            Pointer: table.Technology,
+            Columns: table.TechnologyColumnNames
+        };
+    },
+    TechnologyOrganization: async() => {
+        const table = await import('./TableDtos/TechnologyOrganization');
+        return {
+            Pointer: table.TechnologyOrganization,
+            Columns: table.TechnologyOrganizationColumnNames
+        };
+    }
 };

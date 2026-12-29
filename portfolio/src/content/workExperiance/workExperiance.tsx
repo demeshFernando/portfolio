@@ -7,10 +7,10 @@ import { differenceInDays, format, isBefore } from 'date-fns';
 import HeaderText from '../../components/HeaderText/HeaderText';
 import H3Rotate from '../../components/RotationAnimation/Rotate';
 import { configs } from '../../components/utils/application.config';
-import { graduationPhoto } from '../highlights/dummyImg';
 import { common } from '../../components/utils/common';
 import { CommonLoader } from '../../components/utils/CommonCmpnts';
 import { BriefCardTile, BriefCardTileLayout, type InitialCardFetchType, type InitialTileFetchType } from '../../components/BriefCardTile/BriefCardTile';
+import { HomeAPI } from '../../controllers/HomeController';
 
 //#region types
 type WorkExperiancePropsType = {
@@ -114,127 +114,6 @@ const projects: ProjectsType[] = [
     }
 ];
 
-const ProjectBriefDetails: InitialCardFetchType[] = [
-    {
-        ID: 1,
-        Header: 'Vitalhub Innovation lab',
-        Img: graduationPhoto,
-        SubHeaderID: 1,
-        SubHeader: 'Associate Software Engineer',
-        StartDate: new Date('2026-01-01'),
-        SubOptions: [
-            {
-                ID: 1,
-                Name: 'Past Positions',
-                Options: [
-                    {
-                        ID: 1,
-                        OptionHeader: 'Trainee Software Engineer',
-                        StartDate: new Date('2024-05-11')
-                    },
-                    {
-                        ID: 2,
-                        OptionHeader: 'Intern Software Engineer',
-                        StartDate: new Date('2025-01-01')
-                    }
-                ]
-            },
-            {
-                ID: 2,
-                Name: 'Technologies',
-                Options: [
-                    {
-                        ID: 1,
-                        OptionHeader: 'Web Development'
-                    },
-                    {
-                        ID: 2,
-                        OptionHeader: 'C#'
-                    },
-                    {
-                        ID: 3,
-                        OptionHeader: '.Net 8'
-                    },
-                    {
-                        ID: 4,
-                        OptionHeader: 'ASP.Net'
-                    },
-                    {
-                        ID: 5,
-                        OptionHeader: 'MSSQL'
-                    }
-                ]
-            }
-        ],
-    },
-    {
-        ID: 2,
-        Header: 'Breascia Grameen',
-        Img: graduationPhoto,
-        SubHeaderID: 2,
-        SubHeader: 'Ticket Collector',
-        StartDate: new Date('2026-05-17'),
-        SubOptions: [
-            {
-                ID: 1,
-                Name: 'Past Positions',
-                Options: [
-                    {
-                        ID: 1,
-                        OptionHeader: 'Trainee Software Engineer',
-                        StartDate: new Date('2024-05-11')
-                    },
-                    {
-                        ID: 2,
-                        OptionHeader: 'Intern Software Engineer',
-                        StartDate: new Date('2025-01-01')
-                    }
-                ]
-            },
-            {
-                ID: 2,
-                Name: 'Technologies',
-                Options: [
-                    {
-                        ID: 1,
-                        OptionHeader: 'Web Development'
-                    },
-                    {
-                        ID: 2,
-                        OptionHeader: 'C#'
-                    },
-                    {
-                        ID: 3,
-                        OptionHeader: '.Net 8'
-                    },
-                    {
-                        ID: 4,
-                        OptionHeader: 'ASP.Net'
-                    },
-                    {
-                        ID: 5,
-                        OptionHeader: 'MSSQL'
-                    }
-                ]
-            }
-        ],
-    }
-];
-
-const organization: InitialTileFetchType[] = [
-    {
-        ID: 1,
-        Name: 'Brescia Grameen',
-        StartDate: new Date('2025-03-04'),
-        EndDate: new Date('2026-03-23'),
-    },
-    {
-        ID: 2,
-        Name: 'Vitahub Innovation lab',
-        StartDate: new Date('2026-05-21'),
-    }
-];
-
 async function fetchBriefExperiences(): Promise<WorkExperienceType[]> {
     return workExperience;
 }
@@ -246,14 +125,11 @@ async function fetchProjects(experienceID: number): Promise<ProjectsType[]> {
 }
 
 async function fetchBriefExperienceOrganizations(): Promise<InitialTileFetchType[]> {
-    return organization;
+    return await HomeAPI.experiencePositionsGet({ maxRows: 3 });
 }
 
 async function fetchDetailedBriefProjectView(organizationId: number): Promise<InitialCardFetchType> {
-    if (organizationId === 1)
-        return ProjectBriefDetails[0];
-
-    else return ProjectBriefDetails[1];
+    return await HomeAPI.experienceGet(organizationId);
 }
 //#endregion
 
