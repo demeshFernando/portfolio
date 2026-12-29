@@ -4,95 +4,17 @@ import usePortfolioCollection from '../../components/Hooks/usePortfolioCollectio
 
 import HeaderText from '../../components/HeaderText/HeaderText';
 import { useEffect } from 'react';
-import { graduationPhoto } from '../highlights/dummyImg';
 import { common } from '../../components/utils/common';
+import { HomeAPI } from '../../controllers/HomeController';
 
 // #region types
 
-// #endregion
-
-const Academics: InitialTileFetchType[] = [
-    {
-        ID: 1,
-        Name: 'NSBM Green University',
-        StartDate: new Date('2021-05-01'),
-        EndDate: new Date('2025-12-05'),
-    },
-    {
-        ID: 2,
-        Name: 'Java Institute',
-        StartDate: new Date('2020-05-01'),
-        EndDate: new Date('2025-12-05'),
-    }
-];
-
-const SelectedAcademic: InitialCardFetchType = {
-    ID: 1,
-    Header: 'NSBM Green University',
-    Img: graduationPhoto,
-    SubHeaderID: 1,
-    SubHeader: 'BSC(Hons) In Software Engineering',
-    StartDate: new Date('2021-05-01'),
-    EndDate: new Date('2025-12-05'),
-    SubOptions: [
-        {
-            ID: 1,
-            Name: 'Test Dummy',
-            Options: [
-                {
-                    ID: 1,
-                    OptionHeader: 'Test Option Header'
-                },
-                {
-                    ID: 2,
-                    OptionHeader: 'Test Option header 2'
-                }
-            ],
-        }
-    ],
-};
-
-const SelectedAcademic2: InitialCardFetchType = {
-    ID: 2,
-    Header: 'Java Institute',
-    Img: graduationPhoto,
-    SubHeaderID: 1,
-    SubHeader: 'BSC(Hons) In Software Engineering',
-    StartDate: new Date('2021-05-01'),
-    EndDate: new Date('2025-12-05'),
-    SubOptions: [
-        {
-            ID: 1,
-            Name: 'Test Dummy',
-            Options: [
-                {
-                    ID: 1,
-                    OptionHeader: 'Test Option Header'
-                },
-                {
-                    ID: 2,
-                    OptionHeader: 'Test Option header 2'
-                }
-            ],
-        }
-    ],
-};
-
-// #region collections
-
 async function fetchAcademics(): Promise<InitialTileFetchType[]> {
-    return Academics;
+    return await HomeAPI.academicsGet({ maxRows: 3 });
 }
 
 async function fetchSelectedAcademic(Id: number): Promise<InitialCardFetchType> {
-    switch(Id) {
-        case 1:
-            return SelectedAcademic;
-        case 2:
-            return SelectedAcademic2;
-        default:
-            throw new Error('Academic not found');
-    }
+    return await HomeAPI.academicGet(Id);
 }
 
 // #endregion
