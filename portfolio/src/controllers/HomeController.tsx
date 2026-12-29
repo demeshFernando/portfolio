@@ -1,5 +1,6 @@
 import CarauselGet from '../database/Procedures/CarauselGet';
 import CommonsGet from '../database/Procedures/CommonGets';
+import { AcademicGet, AcademicsGet } from '../database/Procedures/AcademicAchievementsGet';
 import ContentViewGet from '../database/Procedures/ContentViewGet';
 import NavHeadersGet from '../database/Procedures/NavHeadersGet';
 import OutletGet from '../database/Procedures/OutletGet';
@@ -82,6 +83,24 @@ async function experienceGet(organizationId: number) {
     }
 }
 
+async function academicsGet(props: { maxRows?: number }) {
+    try {
+        const result = await AcademicsGet(props);
+        return result;
+    } catch {
+        throw new Error('Failed to fetch academics');
+    }
+}
+
+async function academicGet(academicID: number) {
+    try {
+        const result = await AcademicGet(academicID);
+        return result;
+    } catch {
+        throw new Error('Failed to fetch academic');
+    }
+}
+
 export const HomeAPI = {
     outletGet,
     navHeadersGet,
@@ -90,5 +109,7 @@ export const HomeAPI = {
     latestUserPositionGet,
     carauselGet,
     experiencePositionsGet,
-    experienceGet
+    experienceGet,
+    academicsGet,
+    academicGet
 };
