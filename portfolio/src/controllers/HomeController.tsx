@@ -4,6 +4,7 @@ import ContentViewGet from '../database/Procedures/ContentViewGet';
 import NavHeadersGet from '../database/Procedures/NavHeadersGet';
 import OutletGet from '../database/Procedures/OutletGet';
 import PrimaryContactsGet from '../database/Procedures/PrimaryContactDetailsGet';
+import { ExperienceGet, ExperiencePositionsGet } from '../database/Procedures/WorkExperienceGet';
 
 async function outletGet() {
     try {
@@ -63,11 +64,31 @@ async function carauselGet(idList: number[]) {
     }
 }
 
+async function experiencePositionsGet(props: { maxRows?: number }) {
+    try {
+        const result = await ExperiencePositionsGet(props);
+        return result;
+    } catch {
+        throw new Error('Failed to fetch experience positions');
+    }
+}
+
+async function experienceGet(organizationId: number) {
+    try {
+        const result = await ExperienceGet(organizationId);
+        return result;
+    } catch {
+        throw new Error('Failed to fetch experience');
+    }
+}
+
 export const HomeAPI = {
     outletGet,
     navHeadersGet,
     contentViewGet,
     primaryContactGet,
     latestUserPositionGet,
-    carauselGet
+    carauselGet,
+    experiencePositionsGet,
+    experienceGet
 };
