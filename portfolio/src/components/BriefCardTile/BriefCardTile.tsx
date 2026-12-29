@@ -185,7 +185,7 @@ class BriefCardTile {
             });
         }
 
-        if (card.SubOptions && additions && additions.SubOptionsStyleOrder && additions.SubOptionsStyleOrder.length === card.SubOptions.length) {
+        if (card.SubOptions && additions && additions.SubOptionsStyleOrder && additions.SubOptionsStyleOrder.length >= card.SubOptions.length) {
             const subOptions: BulletProp[] = card.SubOptions.map((subOption, index) => {
                 const bullets: BulletOption[] = subOption.Options.map(option => {
                     return {
