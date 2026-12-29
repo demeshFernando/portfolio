@@ -43,7 +43,8 @@ type ExperienceFetchType = {
 
 async function ExperiencePositionsGet(props: ExperiencePositionsProps = { maxRows: 3 }): Promise<ExperiencesFetchType[]> {
     const returnResult: ExperiencesFetchType[] = [];
-    const organizations = (await Tables.Organization()).Pointer;
+    const organizationTypes = (await Tables.utlOrganizationType()).Pointer.filter(orgType => orgType.OrganizationTypeID === 2 && orgType.IsActive); // 2 = Work
+    const organizations = (await Tables.Organization()).Pointer.filter(org => organizationTypes.length === 1 && org.OrganizationTypeID === organizationTypes[0].OrganizationTypeID);
     const sortedOrganizations = sort(organizations, 'DateJoined', 'desc');
     for (const organization of sortedOrganizations.slice(0, props.maxRows)) {
         returnResult.push({
