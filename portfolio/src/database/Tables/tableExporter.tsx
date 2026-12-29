@@ -222,5 +222,12 @@ export const Tables = {
             Pointer: table.TechnologyOrganization,
             Columns: table.TechnologyOrganizationColumnNames
         };
-    }
+    },
+    utlOrganizationType: async() => {
+        const table = await import('./TableDtos/utlOrganizationType');
+        return {
+            Pointer: table.utlOrganizationTypeRows,
+            Columns: table.utlOrganizationTypeColumns
+        };
+    },
 };
