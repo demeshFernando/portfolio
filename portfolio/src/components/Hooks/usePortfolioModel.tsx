@@ -28,7 +28,12 @@ type MultiActionsType<T extends Record<string, unknown>, S extends keyof T> = {
     },
 };
 
-type ActionType<T extends Record<string, unknown>, S extends keyof T> = SingleAcitionType<T, S> | MultiActionsType<T, S>;
+type ResetActionType<T extends Record<string, unknown>> = {
+    type: 'reset',
+    attributes: T,
+};
+
+type ActionType<T extends Record<string, unknown>, S extends keyof T> = SingleAcitionType<T, S> | MultiActionsType<T, S> | ResetActionType<T>;
 
 function startNeutrilizingModel<T extends Record<string, unknown>>(model: T, initialModel: T, neutrilizingKey?: keyof T): T {
     if (neutrilizingKey) {
@@ -53,6 +58,7 @@ function reducer<T extends Record<string, unknown>, S extends keyof T>(state: T,
             model: { ...state },
             binders: { ...action.attributes },
         });
+        case 'reset': return action.attributes;
         default: return state;
     }
 }
@@ -81,6 +87,10 @@ export function usePortfolioModel<T extends Record<string, unknown>>(props: Mode
         if (changedModelAttributes.length > 0 && attributesLength === changedModelAttributes.length) {
             dispatchModel({ type: 'sets', attributes });
         }
+    };
+
+    const resetModel = (attributes: T) => {
+        dispatchModel({ type: 'reset', attributes });
     };
 
     const hasModelChanged = useCallback((key?: keyof T): boolean => {
@@ -120,7 +130,7 @@ export function usePortfolioModel<T extends Record<string, unknown>>(props: Mode
             const result = await fetchFn();
             if (abortControllerHolder.signal.aborted || reqId !== requestIdRef.current) return;
 
-            dispatchModel({ type: 'sets', attributes: result });
+            dispatchModel({ type: 'reset', attributes: result });
             isModelLoading.current = false;
             if (!result) isModelEmpty.current = true;
 
@@ -147,7 +157,7 @@ export function usePortfolioModel<T extends Record<string, unknown>>(props: Mode
         model: modelState,
         dispatcher: dispatchModel,
         helpers: {
-            binders: { setToModel, setsToModel },
+            binders: { setToModel, setsToModel, resetModel },
             nullOrEmptyViewHolderAttributes: {
                 IsLoading: isModelLoading.current,
                 IsResultEmpty: isModelEmpty.current,
