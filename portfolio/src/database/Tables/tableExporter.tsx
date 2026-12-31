@@ -230,4 +230,11 @@ export const Tables = {
             Columns: table.utlOrganizationTypeColumns
         };
     },
+    utlProjectType: async() => {
+        const table = await import('./TableDtos/utlProjectType');
+        return {
+            Pointer: table.utlProjectType,
+            Columns: table.utlProjectTypeColumnNames
+        };
+    }
 };

@@ -6,6 +6,7 @@ import NavHeadersGet from '../database/Procedures/NavHeadersGet';
 import OutletGet from '../database/Procedures/OutletGet';
 import PrimaryContactsGet from '../database/Procedures/PrimaryContactDetailsGet';
 import { ExperienceGet, ExperiencePositionsGet } from '../database/Procedures/WorkExperienceGet';
+import RecentHighlightsGet from '../database/Procedures/RecentHighlightsGet';
 
 async function outletGet() {
     try {
@@ -65,6 +66,15 @@ async function carauselGet(idList: number[]) {
     }
 }
 
+async function recentHighlightsGet() {
+    try {
+        const result = await RecentHighlightsGet();
+        return result;
+    } catch {
+        throw new Error('Failed to fetch recent highlights');
+    }
+}
+
 async function experiencePositionsGet(props: { maxRows?: number }) {
     try {
         const result = await ExperiencePositionsGet(props);
@@ -108,6 +118,7 @@ export const HomeAPI = {
     primaryContactGet,
     latestUserPositionGet,
     carauselGet,
+    recentHighlightsGet,
     experiencePositionsGet,
     experienceGet,
     academicsGet,
