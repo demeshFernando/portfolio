@@ -47,6 +47,9 @@ async function AcademicsGet(props: ExperiencePositionsProps = { maxRows: 3 }): P
     const organizations = (await Tables.Organization()).Pointer.filter(org => organizationTypes.length === 1 && org.OrganizationTypeID === organizationTypes[0].OrganizationTypeID);
     const sortedOrganizations = sort(organizations, 'DateJoined', 'desc');
     for (const organization of sortedOrganizations.slice(0, props.maxRows)) {
+        const positions = (await Tables.OrganizationPosition()).Pointer.filter(pos => pos.OrganizationID === organization.OrganizationID);
+        if (positions.length === 0) continue;
+
         returnResult.push({
             ID: organization.OrganizationID,
             Name: organization.OrganizationName,

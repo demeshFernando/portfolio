@@ -31,7 +31,7 @@ export default function AcademicLevel() {
     const academicsList = usePortfolioCollection({
         collection: null,
         helperAttributes: {
-            name: 'Academic',
+            name: 'Academics',
             fetchFn: fetchAcademics,
         },
     });
@@ -63,6 +63,10 @@ export default function AcademicLevel() {
             LoadCard={fetchSelectedAcademy}
             OnChangeSelectedID={fetchSelectedAcademy}
         />;
+    }
+
+    if (academicsList.collection && academicsList.collection.length === 0) {
+        return common.nullOrEmptyViewHolder(academicsList.helpers.nullOrEmptyViewHolderAttributes);
     }
 
     return <>
