@@ -610,19 +610,23 @@ function BriefExperienceView() {
         />;
     }
 
-    return OrganizationCard;
+    if(experiencesCollection.collection && experiencesCollection.collection.length === 0) {
+        return common.nullOrEmptyViewHolder(experiencesCollection.helpers.nullOrEmptyViewHolderAttributes);
+    }
+
+    return <>
+        <HeaderText title='Work Experience' alignment='middle' />
+        <div className={workExperianceStyles['brief-exp-overlay']}>
+            {OrganizationCard}
+        </div>
+    </>;
 }
 // #endregion
 
 // #region Export view
 export default function WorkExperience(props: WorkExperiancePropsType) {
     if (props.ViewType === 'brief') {
-        return <>
-            <HeaderText title='Work Experience' alignment='middle' />
-            <div className={workExperianceStyles['brief-exp-overlay']}>
-                <BriefExperienceView />
-            </div>
-        </>;
+        return <BriefExperienceView />;
     }
     return <>
         <HeaderText title='Work Experience' />

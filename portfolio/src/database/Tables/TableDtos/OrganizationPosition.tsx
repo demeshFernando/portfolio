@@ -32,6 +32,10 @@ const OrganizationPositionTable = new Table('OrganizationPosition', {
         DataType: 'dateTime',
         IsRequired: true
     },
+    OtherParas: {
+        ColumnName: 'OtherParas',
+        DataType: 'string'
+    },
     EndedDate: {
         ColumnName: 'EndedDate',
         DataType: 'dateTime'
