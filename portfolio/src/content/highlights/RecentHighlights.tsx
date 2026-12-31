@@ -7,7 +7,7 @@ import TypeText from '../../components/TypeEffect/TypeText';
 
 import { common } from '../../components/utils/common';
 import { HighlightProjectsStatus } from '../../components/utils/constants';
-import { graduationPhoto } from './dummyImg';
+import { HomeAPI } from '../../controllers/HomeController';
 
 // #region types and APIS
 type HighlightType = {
@@ -20,27 +20,8 @@ type HighlightType = {
     OtherParas?: string[];
 };
 
-const highlights: HighlightType[] = [
-    {
-        HighlightID: 1,
-        HighlightHeader: 'BSC(Honours) in Software Engineering',
-        StartDate: new Date('2021-05-01'),
-        EndDate: new Date('2025-12-15'),
-        Status: HighlightProjectsStatus.Completed,
-        BackgroundImg: graduationPhoto,
-        OtherParas: ['With a first class averaging 3.7 GPA'],
-    },
-    {
-        HighlightID: 2,
-        HighlightHeader: 'Working on a portfolio',
-        StartDate: new Date('2026-01-01'),
-        Status: HighlightProjectsStatus.InProgress,
-        BackgroundImg: graduationPhoto,
-    },
-];
-
 async function getHighlights(): Promise<HighlightType[]> {
-    return highlights;
+    return await HomeAPI.recentHighlightsGet();
 }
 // #endregion
 
